@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freebuff-gateway"
+version = "0.1.0"
+description = "Free OpenAI-compatible API gateway — route requests to free LLM providers with zero-code setup. Save thousands on API costs."
+readme = "README.md"
+authors = [
+    {name = "FreeBuff Gateway Contributors"}
+]
+license = {text = "MIT"}
+keywords = ["openai", "api-gateway", "free-llm", "freebuff", "proxy"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: Proxy Servers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.20.0",
+    "httpx>=0.24.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/freebuff-gateway/freebuff-gateway"
+Source = "https://github.com/freebuff-gateway/freebuff-gateway"
+Documentation = "https://freebuff-gateway.readthedocs.io"
+
+[project.scripts]
+freebuff-gateway = "freebuff_gateway.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["freebuff_gateway*"]
